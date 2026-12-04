@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071b38">
+<title>FaibaLink | Virtual Reception</title>
+<style>
+:root{--navy:#071b38;--blue:#0878e8;--cyan:#31c5f4;--ink:#14243b;--muted:#68788e;--bg:#f3f7fc;--white:#fff;--line:#e3ebf4;--green:#159b69}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,a{font:inherit}.top{background:linear-gradient(120deg,#06162e,#0b3972 65%,#0878e8);color:white;padding:22px 18px 54px}
+.nav{max-width:1080px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.4px}.mark{width:39px;height:39px;border:2px solid #7ddcff;border-radius:13px;display:grid;place-items:center;font-size:21px;color:#7ddcff}
+.nav small{opacity:.8}.hero{max-width:1080px;margin:46px auto 0}.eyebrow{color:#9fe6ff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.04;margin:12px 0;max-width:700px;letter-spacing:-1.8px}.hero p{max-width:590px;color:#d5e6fa;line-height:1.65;margin:0 0 24px}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff45;border-radius:99px;padding:9px 13px;font-size:12px;color:#e9f8ff}
+main{max-width:1080px;margin:-28px auto 50px;padding:0 18px}.layout{display:grid;grid-template-columns:1fr 310px;gap:18px;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 35px #163b6410;overflow:hidden}
+.panel-head{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.avatar{width:42px;height:42px;border-radius:14px;background:#e8f5ff;color:var(--blue);display:grid;place-items:center;font-size:20px}
+.panel-head strong{display:block}.panel-head small{color:var(--muted)}
+.status{margin-left:auto;color:var(--green);font-size:11px;font-weight:750}.status:before{content:"";display:inline-block;width:7px;height:7px;background:#1db77b;border-radius:50%;margin-right:6px}
+.chat{padding:22px;min-height:420px}.bubble{max-width:88%;background:#f0f6fc;border:1px solid #e5eef8;border-radius:4px 16px 16px 16px;padding:15px 16px;line-height:1.6;font-size:14px;margin-bottom:15px;white-space:pre-line}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px}
+.choice{border:1px solid #dce8f5;background:white;border-radius:13px;padding:13px;text-align:left;cursor:pointer;color:var(--ink);transition:.18s;min-height:60px}
+.choice:hover{border-color:var(--blue);background:#f3f9ff;transform:translateY(-1px)}
+.choice b{display:block;font-size:13px}.choice span{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+.back{border:0;background:none;color:var(--blue);padding:0;margin:4px 0 14px;cursor:pointer;font-weight:700;font-size:12px}
+.side{padding:21px}.side h3{font-size:15px;margin:0 0 14px}.quick{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.4}.quick:last-child{border:0}.quick i{font-style:normal;font-size:18px}.quick small{display:block;color:var(--muted);margin-top:3px}
+.cta{display:block;text-decoration:none;text-align:center;background:var(--blue);color:white;border-radius:12px;padding:13px;font-size:13px;font-weight:750;margin-top:17px}.cta.secondary{background:#eaf4ff;color:#075eaf}
+.note{font-size:11px;color:var(--muted);line-height:1.55;margin-top:15px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px 16px 35px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.hero{margin-top:34px}.chat{min-height:390px}.options{grid-template-columns:1fr}.side{order:2}.top{padding-bottom:48px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="nav">
+    <div class="brand"><div class="mark">⌁</div><div>FAIBALINK<br><small>STAY CONNECTED. STAY AHEAD.</small></div></div>
+    <small>Virtual Reception</small>
+  </div>
+  <div class="hero">
+    <div class="eyebrow">Your connection starts here</div>
+    <h1>Welcome to<br>FaibaLink.</h1>
+    <p>Explore our internet services, learn how to get connected, check payment details or get help — all from one simple digital reception desk.</p>
+    <span class="pill">✦ Friendly guidance · Anytime access</span>
+  </div>
+</header>
+<main>
+ <div class="layout">
+  <section class="panel">
+   <div class="panel-head">
+    <div class="avatar">✦</div><div><strong>FaibaLink Virtual Assistant</strong><small>Your digital reception desk</small></div><div class="status">ONLINE</div>
+   </div>
+   <div class="chat" id="chat" aria-live="polite">
+    <div class="bubble">Hello and welcome to FaibaLink! 👋
+
+I'm your virtual receptionist. I can guide you through our internet services and answer common questions.
+
+What would you like to do today?</div>
+    <div class="options" id="options">
+     <button class="choice" data-action="packages"><b>🌐 Internet packages</b><span>Explore speeds and prices</span></button>
+     <button class="choice" data-action="connect"><b>🏠 Get connected</b><span>Installation and sign-up guide</span></button>
+     <button class="choice" data-action="coverage"><b>📍 Check coverage</b><span>Ask about your location</span></button>
+     <button class="choice" data-action="payment"><b>💳 Payments</b><span>How to pay FaibaLink</span></button>
+     <button class="choice" data-action="support"><b>🛠️ Technical support</b><span>Basic troubleshooting</span></button>
+     <button class="choice" data-action="about"><b>ℹ️ About FaibaLink</b><span>Learn about our company</span></button>
+    </div>
+   </div>
+  </section>
+  <aside class="panel side">
+   <h3>Quick contact</h3>
+   <div class="quick"><i>☎️</i><div><b>Call our team</b><small>0101 559 637</small></div></div>
+   <div class="quick"><i>💬</i><div><b>WhatsApp</b><small>Chat with FaibaLink support</small></div></div>
+   <div class="quick"><i>💰</i><div><b>Payment Till</b><small>4757017</small></div></div>
+   <a class="cta" href="https://wa.me/254101559637?text=Hello%20FaibaLink%2C%20I%20need%20assistance." target="_blank" rel="noopener">Chat on WhatsApp ↗</a>
+   <a class="cta secondary" href="tel:+254101559637">Call FaibaLink</a>
+   <p class="note">Need a new connection or have a service issue? Contact our team and share your name, location and the help you need.</p>
+  </aside>
+ </div>
+</main>
+<footer>© 2026 FaibaLink. Stay Connected. Stay Ahead.<br>Information on this page is a guide. Confirm availability and current package details with our team.</footer>
+<script>
+const chat=document.getElementById('chat');
+const homeOptions=document.getElementById('options');
+const content={
+ packages:{title:'Internet packages',body:'Choose a package that suits your home or business. These are guide prices; please confirm current availability with our team.',items:[
+ ['6 Mbps','KSh 1,499 per month'],['10 Mbps','KSh 1,999 per month'],['20 Mbps','KSh 2,500 per month'],['Need help choosing?','Tell us how many people and devices will use the internet.']],
+ connect:{title:'Get connected',body:'Getting connected is simple:\n\n1. Contact FaibaLink and share your exact area.\n2. Our team checks network coverage.\n3. We confirm the installation requirements and cost.\n4. Arrange an installation appointment.\n5. Enjoy your connection!\n\nStandard installation guide: KSh 3,500. Final cost depends on location and installation requirements.',items:[['Check my coverage','Ask whether FaibaLink serves my area'],['Talk to the team','Discuss installation'] ]},
+ coverage:{title:'Check coverage',body:'Coverage depends on your exact location and nearby network infrastructure.\n\nSend us your estate, road or nearest landmark. Our team will confirm whether installation is possible.',items:[['Share my location','Open WhatsApp to send my area'],['Ask about installation','Talk to our team']]},
+ payment:{title:'Payments',body:'You can pay your FaibaLink bill using M-Pesa:\n\n1. Open M-Pesa.\n2. Select Lipa na M-Pesa.\n3. Select Buy Goods and Services.\n4. Enter Till Number: 4757017.\n5. Enter the amount and confirm.\n\nKeep your M-Pesa confirmation message. If your service does not reconnect, contact support with the transaction details.',items:[['Payment not reflecting?','Get help with a payment'],['Talk to support','Contact FaibaLink']]},
+ support:{title:'Technical support',body:'Try these quick checks first:\n\n• Check that your router is powered on.\n• Check whether the Wi-Fi name appears on your phone.\n• Restart the router and wait a few minutes.\n• Check whether other connected devices have the same issue.\n\nIf the problem continues, contact our team. Please do not reset your router unless instructed by a technician.',items:[['Internet is down','Report a connection problem'],['Slow internet','Get help with slow speeds'],['Talk to a technician','Contact support']]},
+ about:{title:'About FaibaLink',body:'FaibaLink provides internet connectivity solutions designed to help homes and businesses stay connected.\n\nOur aim is to make reliable internet easier to access, with helpful customer support from enquiry to installation and beyond.',items:[['Explore packages','View internet options'],['Contact our team','Ask us a question']]}
+};
+function show(action){
+ const data=content[action]; if(!data)return;
+ const old=document.getElementById('options'); if(old)old.remove();
+ const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=data.title+'\n\n'+data.body;chat.appendChild(bubble);
+ const opts=document.createElement('div');opts.className='options';opts.id='options';
+ data.items.forEach(([label,desc],i)=>{const b=document.createElement('button');b.className='choice';b.innerHTML='<b>'+label+'</b><span>'+desc+'</span>';b.addEventListener('click',()=>subAction(label));opts.appendChild(b)});
+ const back=document.createElement('button');back.className='back';back.textContent='← Back to main menu';back.addEventListener('click',reset);chat.appendChild(back);chat.appendChild(opts);chat.scrollTop=chat.scrollHeight;
+}
+function subAction(label){
+ let msg='Hello FaibaLink, I would like help with: '+label+'.';
+ if(label.toLowerCase().includes('location'))msg='Hello FaibaLink, please check coverage in my area. My location is: ';
+ if(label.toLowerCase().includes('coverage'))msg='Hello FaibaLink, please check coverage in my area. My location is: ';
+ if(label.toLowerCase().includes('slow'))msg='Hello FaibaLink, I need help with slow internet. Please assist.';
+ if(label.toLowerCase().includes('down'))msg='Hello FaibaLink, my internet is down. Please assist.';
+ if(label.toLowerCase().includes('payment'))msg='Hello FaibaLink, my payment is not reflecting. I will share my M-Pesa transaction details.';
+ window.open('https://wa.me/254101559637?text='+encodeURIComponent(msg),'_blank','noopener');
+}
+function reset(){chat.innerHTML='<div class="bubble">Welcome back! What else can I help you explore?</div>'+homeOptions.outerHTML;bindHome();chat.scrollTop=0}
+function bindHome(){document.querySelectorAll('#options [data-action]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.action)))}
+bindHome();
+</script>
+</body></html>
